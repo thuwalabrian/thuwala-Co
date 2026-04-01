@@ -1,69 +1,6 @@
-# Python
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-
-# Virtual environments
-venv/
-.venv/
-thuwala/
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# Node
-node_modules/
-
-# Database and uploads
-thuwala.db
-instance/
-static/uploads/
-
-# Editor and IDE
-.vscode/
-.idea/
-
-# Python test caches
-.pytest_cache/
-
-# env files
-.env
-.env.local
-# Virtual environment
-thuwala/
-
-# Python cache
-__pycache__/
-*.pyc
-
-# Database
-thuwala.db
-instance/
-
-# Uploads and user generated content
-static/uploads/
-
-# IDE/editor
-.vscode/
-.idea/
-
-# Environment files
-.env
-
-# OS files
-.DS_Store
-Thumbs.db
-# Virtual Environment
-thuwala/
-venv/
-env/
-ENV/
-env.bak/
-venv.bak/
-
-# Python
+# ============================================================================
+# PYTHON
+# ============================================================================
 __pycache__/
 *.py[cod]
 *$py.class
@@ -86,18 +23,80 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
+.pytest_cache/
 
-# Database
-*.db
-*.sqlite
-instance/
+# ============================================================================
+# VIRTUAL ENVIRONMENTS
+# ============================================================================
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+thuwala/
 
-# Environment variables
+# ============================================================================
+# ENVIRONMENT & SECRETS (CRITICAL: Never commit these)
+# ============================================================================
 .env
 .env.local
 .env.*.local
+.env.production
 
-# IDE
+# ============================================================================
+# DATABASE & INSTANCE FOLDERS
+# ============================================================================
+*.db
+*.sqlite
+*.sqlite3
+thuwala.db
+instance/
+
+# ============================================================================
+# UPLOADS & USER-GENERATED CONTENT
+# ============================================================================
+static/uploads/
+temp/
+tmp/
+
+# ============================================================================
+# NODE / FRONTEND
+# ============================================================================
+node_modules/
+package-lock.json
+npm-debug.log
+yarn-error.log
+
+# ============================================================================
+# IDE & EDITOR
+# ============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.sublime-project
+*.sublime-workspace
+
+# ============================================================================
+# DEVELOPMENT-ONLY SCRIPTS
+# ============================================================================
+start_project.bat
+debug.py
+
+# ============================================================================
+# OS & SYSTEM
+# ============================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
 .vscode/
 .idea/
 *.swp

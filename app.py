@@ -42,10 +42,50 @@ def add_static_cache_headers(response):
     return response
 
 
+@app.after_request
+def add_security_headers(response):
+    """Add security headers to all responses."""
+    # Prevent clickjacking attacks
+    response.headers["X-Frame-Options"] = "DENY"
+    
+    # Prevent MIME type sniffing
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    
+    # Enable XSS protection (for older browsers)
+    response.headers["X-XSS-Protection"] = "1; mode=block"
+    
+    # Referrer policy - strict for sensitive requests
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    
+    # Content Security Policy - restrictive but functional
+    csp = (
+        "default-src 'self'; "
+        "script-src 'self' 'unsafe-inline' cdn.jsdelivr.net; "
+        "style-src 'self' 'unsafe-inline' cdn.jsdelivr.net; "
+        "img-src 'self' data: https:; "
+        "font-src 'self' data: https:; "
+        "connect-src 'self'; "
+        "frame-ancestors 'none';"
+    )
+    response.headers["Content-Security-Policy"] = csp
+    
+    # HSTS header (30 days)
+    response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains; preload"
+    
+    # Permissions policy (formerly Feature Policy)
+    response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
+    
+    return response
+
+
 db = SQLAlchemy(app)
 login_manager = LoginManager(app)
 login_manager.login_view = "admin_login"
 csrf = CSRFProtect(app)
+
+# Simple rate limiting tracking (IP -> {endpoint: [timestamps]})
+# For production, consider using Flask-Limiter with Redis
+_rate_limit_tracking = {}
 
 # Shared list of service categories used across routes and templates.
 SERVICE_CATEGORIES = [
@@ -344,6 +384,53 @@ def load_user(user_id):
         return None
 
 
+def check_rate_limit(key, limit, window_seconds):
+    """
+    Check if a request exceeds rate limit.
+    
+    Args:
+        key: Identifier (e.g., "contact-form:192.168.1.1")
+        limit: Max requests allowed in window
+        window_seconds: Time window in seconds
+    
+    Returns:
+        True if within limit, False if exceeded
+    """
+    import time
+    
+    now = time.time()
+    cutoff = now - window_seconds
+    
+    # Initialize tracking for this key
+    if key not in _rate_limit_tracking:
+        _rate_limit_tracking[key] = []
+    
+    # Remove old entries outside the window
+    _rate_limit_tracking[key] = [
+        ts for ts in _rate_limit_tracking[key] if ts > cutoff
+    ]
+    
+    # Check if limit exceeded
+    if len(_rate_limit_tracking[key]) >= limit:
+        return False
+    
+    # Add current request
+    _rate_limit_tracking[key].append(now)
+    return True
+
+
+def get_client_ip():
+    """Get client IP address, accounting for proxies."""
+    if request.environ.get("HTTP_CF_CONNECTING_IP"):
+        # Cloudflare
+        return request.environ.get("HTTP_CF_CONNECTING_IP")
+    elif request.environ.get("HTTP_X_FORWARDED_FOR"):
+        # Generic proxy
+        return request.environ.get("HTTP_X_FORWARDED_FOR").split(",")[0].strip()
+    else:
+        return request.environ.get("REMOTE_ADDR", "unknown")
+
+
 def generate_reset_token():
     """Generate a secure reset token"""
     return secrets.token_urlsafe(32)
@@ -628,14 +715,15 @@ def init_db():
         print("Database tables checked/created")
 
         # Create admin user if not exists
-        if not User.query.filter_by(username="admin").first():
+        if not User.query.filter_by(username=app.config["ADMIN_USERNAME"]).first():
             admin = User(
-                username="admin",
-                email="admin@thuwalaco.com",
-                password_hash=generate_password_hash("Admin@2024"),
+                username=app.config["ADMIN_USERNAME"],
+                email=app.config["ADMIN_EMAIL"],
+                password_hash=generate_password_hash(app.config["ADMIN_PASSWORD"]),
             )
             db.session.add(admin)
-            print("Admin user created")
+            print(f"Admin user '{app.config['ADMIN_USERNAME']}' created")
+            print(f"⚠️  IMPORTANT: Change the default admin password on first login!")
 
         # Update existing services with categories if they don't have them
         services_without_category = Service.query.filter(
@@ -736,8 +824,18 @@ def init_db():
         else:
             print(f"Portfolio already has {Portfolio.query.count()} items")
 
-        # Add sample advertisements if none exist
+        # Remove invalid advertisements with blank titles
         try:
+            blank_ads = Advertisement.query.filter(
+                (Advertisement.title.is_(None)) | (Advertisement.title == "")
+            ).all()
+            if blank_ads:
+                for bad_ad in blank_ads:
+                    db.session.delete(bad_ad)
+                db.session.commit()
+                print(f"🧹 Removed {len(blank_ads)} advertisement(s) with blank titles")
+
+            # Add sample advertisements if none exist
             ad_count = Advertisement.query.count()
             print(f"ℹ️  Advertisement count: {ad_count}")
 
@@ -909,6 +1007,26 @@ def about():
     return render_template("about.html")
 
 
+@app.route("/privacy")
+def privacy():
+    return render_template("privacy.html")
+
+
+@app.route("/terms")
+def terms():
+    return render_template("terms.html")
+
+
+@app.route("/cookies")
+def cookies():
+    return render_template("cookies.html")
+
+
+@app.route("/login")
+def legacy_login():
+    return redirect(url_for("admin_login"))
+
+
 @app.route("/services")
 def services():
     try:
@@ -981,6 +1099,12 @@ def portfolio():
 @app.route("/contact", methods=["GET", "POST"])
 def contact():
     if request.method == "POST":
+        # Rate limiting: 1 message per minute per IP
+        client_ip = get_client_ip()
+        if not check_rate_limit(f"contact:{client_ip}", 1, 60):
+            app.logger.warning("Contact form rate limit exceeded from IP: %s", client_ip)
+            return jsonify({"error": "Too many requests. Please try again later."}), 429
+        
         name = request.form.get("name", "").strip()
         email = request.form.get("email", "").strip()
         phone = request.form.get("phone", "").strip()
@@ -1574,6 +1698,11 @@ def add_advertisement():
     """Add new advertisement"""
     if request.method == "POST":
         try:
+            title = request.form.get("title", "").strip()
+            if not title:
+                flash("Advertisement title is required.", "error")
+                return render_template("admin/edit_advertisement.html", ad=None)
+
             # --- Resolve image: uploaded file takes priority over URL ---
             image_url = None
             if has_uploaded_file("image_file"):
@@ -1607,7 +1736,7 @@ def add_advertisement():
 
             # --- Create advertisement ---
             ad = Advertisement(
-                title=request.form.get("title", "").strip(),
+                title=title,
                 description=request.form.get("description", "").strip(),
                 cta_text=request.form.get("cta_text", "Learn More").strip(),
                 cta_link=request.form.get("cta_link", "").strip(),
@@ -1642,6 +1771,11 @@ def edit_advertisement(ad_id):
 
     if request.method == "POST":
         try:
+            title = request.form.get("title", "").strip()
+            if not title:
+                flash("Advertisement title is required.", "error")
+                return render_template("admin/edit_advertisement.html", ad=ad)
+
             # --- Resolve image ---
             if request.form.get("remove_image"):
                 ad.image_url = None
@@ -1680,7 +1814,7 @@ def edit_advertisement(ad_id):
             )
 
             # --- Update remaining fields ---
-            ad.title = request.form.get("title", "").strip()
+            ad.title = title
             ad.description = request.form.get("description", "").strip()
             ad.cta_text = request.form.get("cta_text", "Learn More").strip()
             ad.cta_link = request.form.get("cta_link", "").strip()

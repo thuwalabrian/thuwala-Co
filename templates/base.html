@@ -242,7 +242,7 @@
                             <i class="fas fa-envelope text-primary"></i>
                             <span>info@thuwalaco.com</span>
                         </a>
-                        <a href="tel:+265887873006" class="flex items-center gap-2 text-gray-300 hover:text-primary transition-colors duration-300 text-sm">
+                        <a href="tel:+265887580622" class="flex items-center gap-2 text-gray-300 hover:text-primary transition-colors duration-300 text-sm">
                             <i class="fas fa-phone text-primary"></i>
                             <span>+265 887 580 622</span>
                         </a>
@@ -276,9 +276,9 @@
                     </h4>
                     <ul class="space-y-3">
                         <li><a href="{{ url_for('services') }}#consulting" class="text-gray-300 hover:text-secondary transition-colors duration-300 flex items-center gap-2"><i class="fas fa-chart-line text-secondary/50"></i> Business Consulting</a></li>
-                        <li><a href="{{ url_for('services') }}#analytics" class="text-gray-300 hover:text-secondary transition-colors duration-300 flex items-center gap-2"><i class="fas fa-database text-secondary/50"></i> Data Analytics</a></li>
-                        <li><a href="{{ url_for('services') }}#development" class="text-gray-300 hover:text-secondary transition-colors duration-300 flex items-center gap-2"><i class="fas fa-code text-secondary/50"></i> Development</a></li>
-                        <li><a href="{{ url_for('services') }}#strategy" class="text-gray-300 hover:text-secondary transition-colors duration-300 flex items-center gap-2"><i class="fas fa-chess text-secondary/50"></i> Digital Strategy</a></li>
+                        <li><a href="{{ url_for('services') }}#data" class="text-gray-300 hover:text-secondary transition-colors duration-300 flex items-center gap-2"><i class="fas fa-database text-secondary/50"></i> Data Analytics</a></li>
+                        <li><a href="{{ url_for('services') }}#systems" class="text-gray-300 hover:text-secondary transition-colors duration-300 flex items-center gap-2"><i class="fas fa-code text-secondary/50"></i> Systems Optimization</a></li>
+                        <li><a href="{{ url_for('services') }}#business" class="text-gray-300 hover:text-secondary transition-colors duration-300 flex items-center gap-2"><i class="fas fa-chess text-secondary/50"></i> Business Support</a></li>
                         <li><a href="{{ url_for('services') }}#training" class="text-gray-300 hover:text-secondary transition-colors duration-300 flex items-center gap-2"><i class="fas fa-graduation-cap text-secondary/50"></i> Training</a></li>
                     </ul>
                 </div>
@@ -342,11 +342,11 @@
                 <!-- Legal Links & Back to Top -->
                 <div class="flex flex-col sm:flex-row justify-center md:justify-end items-center gap-4 text-sm">
                     <div class="flex items-center gap-3 text-gray-400">
-                        <a href="#" class="hover:text-primary transition-colors duration-300">Privacy</a>
+                        <a href="{{ url_for('privacy') }}" class="hover:text-primary transition-colors duration-300">Privacy</a>
                         <span class="text-gray-500">&bull;</span>
-                        <a href="#" class="hover:text-primary transition-colors duration-300">Terms</a>
+                        <a href="{{ url_for('terms') }}" class="hover:text-primary transition-colors duration-300">Terms</a>
                         <span class="text-gray-500">&bull;</span>
-                        <a href="#" class="hover:text-primary transition-colors duration-300">Cookies</a>
+                        <a href="{{ url_for('cookies') }}" class="hover:text-primary transition-colors duration-300">Cookies</a>
                         <span class="text-gray-500">&bull;</span>
                         <a href="{{ url_for('admin_login') }}" class="hover:text-primary transition-colors duration-300">ad log</a>
                     </div>

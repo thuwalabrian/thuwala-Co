@@ -1,0 +1,87 @@
+# Auto normalize line endings
+* text=auto
+
+# Python
+*.py text eol=lf
+*.pyx text eol=lf
+*.pyi text eol=lf
+
+# Shell scripts
+*.sh text eol=lf
+*.bash text eol=lf
+
+# Batch files
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.exe binary
+
+# Git
+.gitattributes text
+.gitignore text
+
+# Documentation
+*.md text eol=lf
+*.mdx text eol=lf
+*.markdown text eol=lf
+README.md text eol=lf
+LICENSE text eol=lf
+
+# Configuration
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+.editorconfig text eol=lf
+.prettierrc text eol=lf
+.prettierignore text eol=lf
+
+# HTML/Templates
+*.html text eol=lf
+*.jinja text eol=lf
+*.jinja2 text eol=lf
+
+# CSS/SCSS
+*.css text eol=lf
+*.scss text eol=lf
+
+# JavaScript
+*.js text eol=lf
+*.jsx text eol=lf
+*.mjs text eol=lf
+
+# Images
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.svg binary
+*.ico binary
+*.webp binary
+*.avif binary
+*.heic binary
+*.heif binary
+
+# Archives
+*.tar binary
+*.zip binary
+*.gz binary
+*.7z binary
+*.rar binary
+
+# Database
+*.db binary
+*.sqlite binary
+*.sqlite3 binary
+*.dbf binary
+
+# Media
+*.mp4 binary
+*.mkv binary
+*.mov binary
+*.mp3 binary
+*.wav binary
+
+# Fonts
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary

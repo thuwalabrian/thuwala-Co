@@ -1,0 +1,37 @@
+# CODEOWNERS
+
+# Security and infrastructure
+* @thuwalaco/security-team
+
+# Main application logic
+/app.py @thuwalaco/backend-team
+/config.py @thuwalaco/backend-team
+/forms.py @thuwalaco/backend-team
+
+# Frontend / Templates
+/templates/ @thuwalaco/frontend-team
+/static/css/ @thuwalaco/frontend-team
+/static/js/ @thuwalaco/frontend-team
+
+# Database and migrations
+# database.py @thuwalaco/database-team
+# migrations/ @thuwalaco/database-team
+
+# DevOps and deployment
+/vercel.json @thuwalaco/devops-team
+/.github/workflows/ @thuwalaco/devops-team
+/Procfile @thuwalaco/devops-team
+/gunicorn_config.py @thuwalaco/devops-team
+
+# Documentation
+*.md @thuwalaco/docs-team
+
+# Everyone should review security changes
+SECURITY.md @thuwalaco/security-team
+PRODUCTION_AUDIT.md @thuwalaco/security-team
+
+# GitHub configuration requires admins
+.github/ @thuwalaco/admins
+
+# Default owner (if no specific owner found)
+* @thuwalaco/maintainers

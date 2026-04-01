@@ -27,6 +27,13 @@ class Config:
     )
     SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL", _default_db)
 
+    # Database connection pooling for production (especially Vercel with Postgres)
+    SQLALCHEMY_ENGINE_OPTIONS = {
+        "pool_size": int(os.environ.get("DB_POOL_SIZE", 5)),
+        "pool_recycle": int(os.environ.get("DB_POOL_RECYCLE", 280)),
+        "pool_pre_ping": os.environ.get("DB_POOL_PRE_PING", "True").lower() == "true",
+    }
+
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     # Upload folder configuration
@@ -59,7 +66,44 @@ class Config:
             )
         SECURITY_PASSWORD_SALT = "password-reset-salt-change-this"
 
+    # Admin user configuration (used only on first initialization)
+    ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "admin")
+    ADMIN_EMAIL = os.environ.get("ADMIN_EMAIL", "admin@thuwalaco.com")
+
+    # CRITICAL: Admin password should be set via environment variable
+    ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
+    if not ADMIN_PASSWORD:
+        if os.environ.get("FLASK_ENV", "").lower() == "production" or IS_VERCEL:
+            raise RuntimeError(
+                "ADMIN_PASSWORD must be set in production (see .env.example)"
+            )
+        # Development fallback (strong warning to change)
+        ADMIN_PASSWORD = "ChangeMe@Dev123"
+
     # WhatsApp integration (for Vercel / no-database deployments)
     # Set WHATSAPP_ENABLED=true to redirect contact-form submissions to WhatsApp.
     WHATSAPP_ENABLED = os.environ.get("WHATSAPP_ENABLED", "true").lower() == "true"
     WHATSAPP_NUMBER = os.environ.get("WHATSAPP_NUMBER", "265887873006")
+
+    # Rate limiting configuration
+    CONTACT_RATE_LIMIT = int(os.environ.get("CONTACT_RATE_LIMIT", 1))  # per minute
+    LOGIN_RATE_LIMIT = int(os.environ.get("LOGIN_RATE_LIMIT", 5))  # per hour
+    PASSWORD_RESET_RATE_LIMIT = int(
+        os.environ.get("PASSWORD_RESET_RATE_LIMIT", 3)
+    )  # per hour
+
+    # Account lockout settings
+    MAX_LOGIN_ATTEMPTS = int(os.environ.get("MAX_LOGIN_ATTEMPTS", 5))
+    LOGIN_LOCKOUT_DURATION = int(
+        os.environ.get("LOGIN_LOCKOUT_DURATION", 15)
+    )  # minutes
+
+    # Logging configuration
+    LOG_LEVEL = os.environ.get("LOG_LEVEL", "INFO")
+    REQUEST_LOGGING = os.environ.get("REQUEST_LOGGING", "True").lower() == "true"
+    LOG_FILE = os.environ.get("LOG_FILE", None)
+
+    # Session configuration
+    SESSION_TIMEOUT = int(
+        os.environ.get("SESSION_TIMEOUT", 1440)
+    )  # minutes (24 hours default)
