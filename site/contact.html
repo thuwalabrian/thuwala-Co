@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Thuwala Co.</title>
+  <meta name="description" content="Start a project with Thuwala Co. in Lilongwe. WhatsApp, email or the form.">
+  <link rel="icon" href="images/logo/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,480;9..144,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="images/logo/logo-64x64.png" alt=""><span>Thuwala Co.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false">Menu</button>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="work.html">Work</a>
+        <a class="btn" href="contact.html" aria-current="page">Start a project</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="wrap page-hero">
+      <p class="kicker">Contact</p>
+      <h1>Send the messy version.</h1>
+      <p>We reply within 24–48 working hours. The form opens WhatsApp with your brief already written.</p>
+    </section>
+    <section class="section" style="padding-top:8px">
+      <div class="wrap contact-grid">
+        <aside>
+          <article class="card">
+            <h2>Office</h2>
+            <p>Lilongwe, Malawi<br>Mon–Fri 08:00–17:00<br>Sat 09:00–13:00</p>
+          </article>
+          <article class="card" style="margin-top:12px">
+            <h2>Direct</h2>
+            <p><a href="mailto:info@thuwalaco.com">info@thuwalaco.com</a><br>
+            <a href="tel:+265887580622">+265 887 580 622</a><br>
+            <a href="https://wa.me/265887873006">WhatsApp</a></p>
+          </article>
+        </aside>
+        <form id="project-form" class="card">
+          <div class="form-row">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" name="name" required autocomplete="name">
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required autocomplete="email">
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="org">Organisation</label>
+              <input id="org" name="org" autocomplete="organization">
+            </div>
+            <div>
+              <label for="need">Need</label>
+              <select id="need" name="need">
+                <option>Administration</option>
+                <option>Data & dashboards</option>
+                <option>Brand & communications</option>
+                <option>Training</option>
+                <option>Strategy</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="message">Brief</label>
+            <textarea id="message" name="message" required placeholder="What is stuck, and what would better look like?"></textarea>
+          </div>
+          <button class="btn" type="submit">Continue on WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap foot-grid">
+      <div><h3>Thuwala Co.</h3><p>Lilongwe, Malawi.</p></div>
+      <div><h3>Email</h3><p><a href="mailto:info@thuwalaco.com">info@thuwalaco.com</a></p></div>
+      <div><h3>Call</h3><p><a href="tel:+265887580622">+265 887 580 622</a></p></div>
+    </div>
+    <div class="wrap legal-row"><span>© 2026 Thuwala Co.</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="cookies.html">Cookies</a></span></div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
