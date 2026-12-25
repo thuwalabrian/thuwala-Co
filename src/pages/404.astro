@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../lib/paths";
+---
+
+<BaseLayout title="Page not found" description="That page is not on the Thuwala Co. website.">
+  <section class="wrap page-hero">
+    <p class="kicker">404</p>
+    <h1>This page is not here.</h1>
+    <p class="lede">The address may have moved. Start from the homepage, or tell us what you were looking for.</p>
+    <div class="hero-actions">
+      <a class="btn" href={withBase("/")}>Back home</a>
+      <a class="btn btn-ghost" href={withBase("/contact/")}>Talk to us</a>
+    </div>
+  </section>
+</BaseLayout>

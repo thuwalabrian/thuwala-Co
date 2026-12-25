@@ -1,0 +1,115 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { audiences, paths, principles, site, work } from "../data/site";
+import { withBase } from "../lib/paths";
+---
+
+<BaseLayout title={site.name} current="/">
+  <section class="wrap hero">
+    <div>
+      <p class="kicker">Lilongwe · Malawi and beyond</p>
+      <h1>Clear work. Stronger organisations.</h1>
+      <p class="lede">
+        We help NGOs, startups and businesses get administration, data, brand and operations in order.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href={withBase("/contact/")}>Talk to us</a>
+        <a class="btn btn-ghost" href={withBase("/services/")}>See services</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img
+        src={withBase("/images/hero/hero-office.jpg")}
+        alt="Two colleagues reviewing printed charts and a laptop dashboard"
+        width="1200"
+        height="1500"
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Who we help</h2>
+        <p>Same practice. Different briefs.</p>
+      </div>
+      <div class="audience-grid reveal">
+        {
+          audiences.map((item) => (
+            <article>
+              <h3>{item.title}</h3>
+              <p class="muted">{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Three ways to start</h2>
+        <p>Pick a path. We keep the scope simple.</p>
+      </div>
+      <div class="path-grid reveal">
+        {
+          paths.map((item) => (
+            <article>
+              <span class="num">{item.number}</span>
+              <h3>{item.title}</h3>
+              <p class="muted">{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p style="margin-top: 1.4rem;">
+        <a href={withBase("/services/")}>Full service list →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>How the work holds</h2>
+        <p>A small practice, with a clear way of working.</p>
+      </div>
+      <div class="principle-grid reveal">
+        {
+          principles.map((item) => (
+            <article>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Selected work</h2>
+        <a href={withBase("/work/")}>All work →</a>
+      </div>
+      <div class="work-grid reveal">
+        {
+          work.filter((item) => item.id === "findex" || item.id === "fcce").map((item) => (
+            <a class="work-card" href={withBase(`/work/#${item.id}`)}>
+              <div>
+                <span>{item.category}</span>
+                <h3>{item.title}</h3>
+                <p class="muted">{item.finding || item.body}</p>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

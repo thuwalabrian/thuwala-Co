@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout title="Terms" description="Terms of service for the Thuwala Co. website.">
+  <article class="wrap page-hero legal">
+    <p class="kicker">Legal</p>
+    <h1>Terms of service</h1>
+    <h2>Use of this website</h2>
+    <p>Use the site lawfully. Do not attempt to disrupt or gain unauthorised access to any system.</p>
+    <h2>Service information</h2>
+    <p>Content is general information and may change. A paid engagement starts only when both sides agree a scope.</p>
+    <h2>Intellectual property</h2>
+    <p>Unless stated otherwise, content and branding belong to Thuwala Co. and may not be copied without permission.</p>
+    <h2>Liability</h2>
+    <p>We are not liable for indirect or consequential loss arising from use of this website.</p>
+    <h2>Contact</h2>
+    <p>
+      <a href={`mailto:${site.email}`}>{site.email}</a>. Last updated December 2026.
+    </p>
+  </article>
+</BaseLayout>

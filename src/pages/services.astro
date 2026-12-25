@@ -1,0 +1,60 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { paths, services } from "../data/site";
+---
+
+<BaseLayout
+  title="Services"
+  description="Ops support, data and reports, brand and documents, training and strategy from Thuwala Co. in Lilongwe."
+  current="/services/"
+>
+  <section class="wrap page-hero">
+    <p class="kicker">Services</p>
+    <h1>What we do.</h1>
+    <p class="lede">
+      Straightforward support for NGOs, startups and businesses. Engage one service, or a monthly mix.
+    </p>
+  </section>
+
+  <section class="section" style="padding-top: 1rem;">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Ways to start</h2>
+      </div>
+      <div class="path-grid reveal">
+        {
+          paths.map((item) => (
+            <article>
+              <span class="num">{item.number}</span>
+              <h3>{item.title}</h3>
+              <p class="muted">{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Full list</h2>
+        <p>Ask if you need a mix.</p>
+      </div>
+      <div class="service-list reveal">
+        {
+          services.map((item, index) => (
+            <article class="service-row">
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <h3>{item.title}</h3>
+              <p class="muted">{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

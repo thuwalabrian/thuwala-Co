@@ -1,0 +1,45 @@
+---
+import { site, whatsappUrl } from "../data/site";
+import { withBase } from "../lib/paths";
+---
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <h3>{site.name}</h3>
+      <p>{site.tagline} From Lilongwe to wherever the work is.</p>
+      <p class="profile-links">
+        <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+    <div>
+      <h3>Visit</h3>
+      <p>
+        <a href={`mailto:${site.email}`}>{site.email}</a><br />
+        <a href={site.phoneHref}>{site.phoneDisplay}</a><br />
+        <a href={whatsappUrl()} rel="noopener noreferrer">WhatsApp {site.whatsappDisplay}</a><br />
+        {site.location}
+      </p>
+    </div>
+    <div>
+      <h3>Site</h3>
+      <p>
+        <a href={withBase("/services/")}>Services</a><br />
+        <a href={withBase("/work/")}>Work</a><br />
+        <a href={withBase("/about/")}>About</a><br />
+        <a href={withBase("/contact/")}>Contact</a>
+      </p>
+    </div>
+  </div>
+  <div class="wrap legal-row">
+    <span>© {new Date().getFullYear()} {site.name}</span>
+    <span>
+      <a href={withBase("/privacy/")}>Privacy</a>
+      <span aria-hidden="true"> · </span>
+      <a href={withBase("/terms/")}>Terms</a>
+      <span aria-hidden="true"> · </span>
+      <a href={withBase("/cookies/")}>Cookies</a>
+    </span>
+  </div>
+</footer>

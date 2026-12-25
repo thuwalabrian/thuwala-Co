@@ -1,0 +1,65 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { workSections } from "../data/site";
+import { withBase } from "../lib/paths";
+---
+
+<BaseLayout
+  title="Work"
+  description="Selected Thuwala Co. work across web and mobile, platforms and systems, and data and research."
+  current="/work/"
+>
+  <section class="wrap page-hero">
+    <p class="kicker">Work</p>
+    <h1>Selected work.</h1>
+    <p class="lede">
+      Eight projects across web and mobile, platforms and systems, and data and research.
+    </p>
+    <nav class="work-tags" aria-label="Work categories">
+      {
+        workSections.map((section) => (
+          <a href={withBase(`/work/#${section.id}`)}>{section.title}</a>
+        ))
+      }
+    </nav>
+  </section>
+
+  {
+    workSections.map((section) => (
+      <section class="section work-section" id={section.id}>
+        <div class="wrap">
+          <div class="section-head reveal">
+            <h2>{section.title}</h2>
+            <p>{section.items.length} projects</p>
+          </div>
+          <div class="work-grid">
+            {section.items.map((item) => (
+              <article class="work-card reveal" id={item.id}>
+                <div>
+                  <span>
+                    {item.category} · {item.tools}
+                  </span>
+                  <h3>{item.title}</h3>
+                  <p class="muted">{item.body}</p>
+                  {item.finding && <p class="finding">{item.finding}</p>}
+                  {item.links.length > 0 && (
+                    <p class="work-links">
+                      {item.links.map((link) => (
+                        <a href={link.href} target="_blank" rel="noopener noreferrer">
+                          {link.label}
+                        </a>
+                      ))}
+                    </p>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <CtaBand />
+</BaseLayout>
