@@ -52,6 +52,12 @@ const ogImage = new URL(withBase("/og.jpg"), Astro.site).href;
       url: canonical,
       email: site.email,
       telephone: site.phoneDisplay,
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: site.whatsappDisplay,
+        contactType: "customer service",
+        url: `https://wa.me/${site.whatsappNumber}`,
+      },
       address: {
         "@type": "PostalAddress",
         addressLocality: "Lilongwe",

@@ -63,7 +63,7 @@ if (form) {
       "",
       String(data.message ?? ""),
     ].join("\n");
-    const number = form.dataset.whatsapp ?? "265887873006";
+    const number = form.dataset.whatsapp ?? "265887580622";
     const link = document.createElement("a");
     link.href = `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
     link.target = "_blank";

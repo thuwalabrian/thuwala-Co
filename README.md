@@ -39,7 +39,7 @@ Netlify and Vercel configs are included if you prefer those hosts. They build wi
 
 - Email: `thuwalabrian@gmail.com`
 - Phone: `+265 887 580 622`
-- WhatsApp: `+265 887 873 006`
+- WhatsApp: `+265 887 580 622`
 - Location: Lilongwe, Malawi
 - Hours: Monday–Friday, 08:00–17:00
 

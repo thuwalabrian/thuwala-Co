@@ -10,8 +10,8 @@ export const site = {
   email: "thuwalabrian@gmail.com",
   phoneDisplay: "+265 887 580 622",
   phoneHref: "tel:+265887580622",
-  whatsappNumber: "265887873006",
-  whatsappDisplay: "+265 887 873 006",
+  whatsappNumber: "265887580622",
+  whatsappDisplay: "+265 887 580 622",
   mapsUrl: "https://maps.google.com/?q=Lilongwe+Malawi",
   replyWindow: "two working days",
 } as const;

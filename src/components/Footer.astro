@@ -1,5 +1,5 @@
 ---
-import { site } from "../data/site";
+import { site, whatsappUrl } from "../data/site";
 import { withBase } from "../lib/paths";
 ---
 
@@ -14,6 +14,7 @@ import { withBase } from "../lib/paths";
       <p>
         <a href={`mailto:${site.email}`}>{site.email}</a><br />
         <a href={site.phoneHref}>{site.phoneDisplay}</a><br />
+        <a href={whatsappUrl()} rel="noopener noreferrer">WhatsApp {site.whatsappDisplay}</a><br />
         {site.location}
       </p>
     </div>
