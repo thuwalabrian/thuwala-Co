@@ -65,6 +65,12 @@ const ogImage = new URL(withBase("/og.jpg"), Astro.site).href;
       },
       areaServed: "Malawi",
       foundingDate: site.founded,
+      founder: {
+        "@type": "Person",
+        name: site.founder,
+        url: site.linkedin,
+      },
+      sameAs: [site.linkedin, site.github],
     })} />
   </head>
   <body>

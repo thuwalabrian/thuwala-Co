@@ -1,12 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CtaBand from "../components/CtaBand.astro";
-import { audiences, principles, site } from "../data/site";
+import { audiences, credentials, principles, site } from "../data/site";
 ---
 
 <BaseLayout
   title="About"
-  description="Thuwala Co. is a Lilongwe practice for administration, data, operations and brand, founded in 2021."
+  description="Thuwala Co. is a Lilongwe practice founded by Brian Thuwala, combining data analytics with data security and governance."
   current="/about/"
 >
   <section class="wrap page-hero">
@@ -18,6 +18,43 @@ import { audiences, principles, site } from "../data/site";
   </section>
 
   <section class="section" style="padding-top: 1rem;">
+    <div class="wrap founder reveal">
+      <p class="kicker">Founder</p>
+      <h2>{site.founder}</h2>
+      <p class="lede">
+        Based in Lilongwe, Malawi. The practice combines data analytics with data security and governance: extracting actionable insight, and protecting the data behind it through privacy, compliance, risk management, and secure pipelines.
+      </p>
+      <p class="profile-links">
+        <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Selected credentials</h2>
+        <p>Education, data, security, and operations.</p>
+      </div>
+      <div class="credential-grid reveal">
+        {
+          credentials.map((group) => (
+            <article>
+              <span class="num">{group.title}</span>
+              <ul>
+                {group.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
     <div class="wrap">
       <div class="principle-grid reveal">
         <article>
@@ -27,8 +64,8 @@ import { audiences, principles, site } from "../data/site";
         </article>
         <article>
           <span class="num">Focus</span>
-          <h3>Order</h3>
-          <p class="muted">Administration, data, operations and brand, held to one standard.</p>
+          <h3>Data + Security</h3>
+          <p class="muted">Insight from the data, with privacy, compliance, and secure handling kept in view.</p>
         </article>
         <article>
           <span class="num">Promise</span>

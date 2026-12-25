@@ -47,4 +47,6 @@ The contact form opens WhatsApp with the brief filled in.
 
 ## Content notes
 
-Placeholder case studies, named testimonials and sample metrics from the earlier Flask demo data were not carried forward. Add real client stories on the Work page when they are ready to publish.
+The Work page carries eight verified projects, grouped into Web & Mobile, Platforms & Systems, and Data & Research. Private repositories, APK downloads, internal files, and employer names are not published.
+
+Founder details on the About page are limited to public professional information. Private personal details and current-employer information are intentionally omitted.

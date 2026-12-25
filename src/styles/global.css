@@ -390,7 +390,97 @@ h3 {
 }
 
 .work-card div {
-  padding: 1.4rem 1.4rem 1.6rem;
+  padding: 1.6rem 1.5rem 1.7rem;
+}
+
+.work-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.6rem;
+}
+
+.work-tags a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--color-line-strong);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.work-section {
+  padding-top: 2.4rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.finding {
+  margin-top: 0.9rem;
+  color: var(--color-ink);
+}
+
+.work-links,
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.2rem;
+  margin-top: 1rem;
+}
+
+.work-links a,
+.profile-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-navy);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.site-footer .profile-links a {
+  color: rgb(250 247 241 / 0.86);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.founder h2 {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  margin-bottom: 1rem;
+}
+
+.credential-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--color-line);
+  border: 1px solid var(--color-line);
+}
+
+.credential-grid article {
+  background: var(--color-paper);
+  padding: 1.7rem 1.5rem 1.8rem;
+}
+
+.credential-grid ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.credential-grid li {
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-muted);
+}
+
+.credential-grid li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.site-footer .profile-links {
+  margin-top: 1rem;
 }
 
 .page-hero {
@@ -572,6 +662,7 @@ textarea {
   .audience-grid,
   .path-grid,
   .principle-grid,
+  .credential-grid,
   .work-grid,
   .service-row,
   .form-row {

@@ -92,18 +92,17 @@ import { withBase } from "../lib/paths";
   <section class="section">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2>The kind of work we take on</h2>
+        <h2>Selected work</h2>
         <a href={withBase("/work/")}>All work →</a>
       </div>
       <div class="work-grid reveal">
         {
-          work.slice(0, 2).map((item) => (
+          work.filter((item) => item.id === "findex" || item.id === "fcce").map((item) => (
             <a class="work-card" href={withBase(`/work/#${item.id}`)}>
-              <img src={withBase(item.image)} alt={item.alt} />
               <div>
                 <span>{item.category}</span>
                 <h3>{item.title}</h3>
-                <p class="muted">{item.body}</p>
+                <p class="muted">{item.finding || item.body}</p>
               </div>
             </a>
           ))

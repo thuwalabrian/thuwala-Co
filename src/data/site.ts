@@ -14,6 +14,9 @@ export const site = {
   whatsappDisplay: "+265 887 580 622",
   mapsUrl: "https://maps.google.com/?q=Lilongwe+Malawi",
   replyWindow: "two working days",
+  linkedin: "https://www.linkedin.com/in/brian-thuwala/",
+  github: "https://github.com/thuwalabrian",
+  founder: "Brian Thuwala",
 } as const;
 
 export const nav = [
@@ -122,60 +125,178 @@ export const services = [
   },
 ] as const;
 
-export const work = [
+export type WorkLink = {
+  label: string;
+  href: string;
+};
+
+export type WorkItem = {
+  id: string;
+  category: string;
+  tools: string;
+  title: string;
+  body: string;
+  finding: string;
+  links: WorkLink[];
+};
+
+export type WorkSection = {
+  id: string;
+  title: string;
+  items: WorkItem[];
+};
+
+export const workSections: WorkSection[] = [
   {
-    id: "dashboard",
-    category: "Data",
-    tools: "Power BI, ODK",
-    title: "NGO data dashboards",
-    body: "Field collection through ODK, with live insight in Power BI, so reporting can move from weeks of compilation to a working view of the numbers.",
-    image: "/images/work/data.jpg",
-    alt: "Analyst reviewing maps and charts on dual monitors",
+    id: "web-mobile",
+    title: "Web & Mobile",
+    items: [
+      {
+        id: "fcce",
+        category: "Web engineering",
+        tools: "FastAPI, PostgreSQL, Docker",
+        title: "FC Consulting Engineers Website",
+        body: "A modern corporate website built with FastAPI, PostgreSQL/SQLite, Docker, and GitHub Actions CI. It includes interactive project filtering and map pins, spam-protected contact and callback forms with privacy-preserving HMAC IP rate limiting, automated daily PostgreSQL backups, and responsive desktop and mobile UX.",
+        finding: "",
+        links: [
+          {
+            label: "GitHub repository",
+            href: "https://github.com/thuwalabrian/fcce-site",
+          },
+        ],
+      },
+      {
+        id: "together",
+        category: "Mobile engineering and security",
+        tools: "Kotlin, Jetpack Compose, Room",
+        title: "Together — Private Couples Android App",
+        body: "A native Android app with a zero-server-cost architecture. It uses end-to-end AES-256-GCM encrypted messaging and oplog sync, WebRTC audio and video calling, and an in-app updater, backed by 162 passing core unit tests.",
+        finding: "Presented as a case study. The source and release files are private.",
+        links: [],
+      },
+    ],
   },
   {
-    id: "branding",
-    category: "Brand",
-    tools: "Identity, profile, social",
-    title: "Startup branding packages",
-    body: "Logo, cards, company profile and social presence, assembled so a young team can walk into a room looking ready.",
-    image: "/images/work/branding.jpg",
-    alt: "Brand materials and identity studies laid out on a table",
+    id: "platforms",
+    title: "Platforms & Systems",
+    items: [
+      {
+        id: "flowtower",
+        category: "Platforms and supply chain",
+        tools: "FastAPI, Streamlit, PostgreSQL, Redis",
+        title: "FlowTower — Digital Logistics Control Tower",
+        body: "A full-stack Malawi logistics marketplace and control tower built with FastAPI, Streamlit, PostgreSQL, Redis, and Docker. It connects shippers, operations teams, contractors, and drivers with MWK quoting, Airtel Money and TNM Mpamba payment workflows, real-time shipment tracking, and role-based dashboards.",
+        finding: "Presented as a case study. The source is private.",
+        links: [],
+      },
+      {
+        id: "t-pedals",
+        category: "Systems",
+        tools: "Python, PyQt5, SQLite",
+        title: "T_Pedals Fleet Management System",
+        body: "An offline-first desktop application packaged with PyInstaller and NSIS. It covers fleet and rider management, payment allocation, expense tracking, rider risk and arrears scoring, and operational dashboards.",
+        finding: "Built to keep fleet operations usable without a constant connection.",
+        links: [],
+      },
+    ],
   },
   {
-    id: "reporting",
-    category: "Operations",
-    tools: "Templates, collection, training",
-    title: "Project reporting systems",
-    body: "Templates, collection routines and staff training that take the scramble out of regular project reports.",
-    image: "/images/work/reporting.jpg",
-    alt: "Team reviewing project reporting documents",
+    id: "data-research",
+    title: "Data & Research",
+    items: [
+      {
+        id: "findex",
+        category: "Data",
+        tools: "World Bank Findex 2024",
+        title: "Malawi Financial Inclusion Analysis",
+        body: "Analysis of World Bank Findex 2024 microdata, with open-source MIT-licensed notebooks covering descriptive analysis, barriers, and predictive modelling, plus a live interactive dashboard.",
+        finding:
+          "Mobile money reaches 47% of adults, compared with 12% for formal banking. Gender, income, and distance drive account ownership.",
+        links: [
+          {
+            label: "Live dashboard",
+            href: "https://findex-malawi-dashboard.onrender.com",
+          },
+          {
+            label: "GitHub notebooks",
+            href: "https://github.com/thuwalabrian/findex-malawi-analysis",
+          },
+        ],
+      },
+      {
+        id: "governance",
+        category: "Research",
+        tools: "2019–2026",
+        title: "Perception, Experience and the Paper Trail",
+        body: "A Malawi governance and accountability study built from nine analytical notebooks combining Afrobarometer, national budget, corruption-index, and audit data.",
+        finding: "",
+        links: [
+          {
+            label: "Zenodo preprint",
+            href: "https://doi.org/10.5281/zenodo.23758377",
+          },
+          {
+            label: "OSF open data",
+            href: "https://doi.org/10.17605/OSF.IO/C9SZB",
+          },
+        ],
+      },
+      {
+        id: "subsidy",
+        category: "Enterprise data engineering",
+        tools: "Offline pipelines, Excel reconciliation",
+        title: "National-Scale Agricultural Subsidy Data & Reconciliation Suite",
+        body: "Offline-first data pipelines, serialised register verification, and formula-driven Excel redemption and duplicate-detection workbooks. The suite handles 1.2M+ beneficiary records across 5,500+ farmer organisations, with automated duplicate serial and National ID checks, over-redemption tracking, and audit-ready summaries.",
+        finding: "Kept anonymised. No internal files or private repositories are linked.",
+        links: [],
+      },
+      {
+        id: "sales",
+        category: "Analysis",
+        tools: "ANOVA · 15,000+ transactions",
+        title: "Sales Method Optimisation",
+        body: "A statistical comparison of email, call, and combined sales approaches for Pens & Printers, using ANOVA across more than 15,000 transactions.",
+        finding: "Email delivered $19.40 per minute, about six times more efficient than phone calls.",
+        links: [],
+      },
+    ],
+  },
+];
+
+export const work: WorkItem[] = workSections.flatMap((section) => section.items);
+
+export const credentials = [
+  {
+    title: "Education",
+    items: [
+      "BSc Computer Science, University of the Western Cape",
+      "ICT Systems Support, University of Malawi Polytechnic",
+      "Systems Support, City & Guilds",
+    ],
   },
   {
-    id: "website",
-    category: "Systems",
-    tools: "Website, CMS, digital setup",
-    title: "Website and digital setup",
-    body: "Simple, well-structured sites and the surrounding setup — email, folders and content — so an organisation can be found and contacted cleanly.",
-    image: "/images/work/website.jpg",
-    alt: "Colleagues reviewing a website layout on desktop and laptop",
+    title: "Data and AI",
+    items: [
+      "DataCamp Certified Data Analyst",
+      "IBM SkillsBuild Data Analytics",
+      "Aspire Institute AI-Integrated Leadership Program (AILP)",
+    ],
   },
   {
-    id: "training",
-    category: "Training",
-    tools: "Excel, visualisation",
-    title: "Excel and visualisation programmes",
-    body: "Practical training for staff, with materials and follow-up rather than a single session that fades by the following week.",
-    image: "/images/work/training.jpg",
-    alt: "Facilitator leading a staff training session",
+    title: "Security and risk",
+    items: [
+      "IBM SkillsBuild Cybersecurity",
+      "Security Risk Management Professional – Country (SRMP-C, INSSA)",
+    ],
   },
   {
-    id: "process",
-    category: "Operations",
-    tools: "Process mapping, SOPs",
-    title: "Supply-chain documentation",
-    body: "Mapping and rebuilding the paper trail so handovers are clearer, records are findable, and fewer errors travel downstream.",
-    image: "/images/work/process.jpg",
-    alt: "Operations documents and process notes on a desk",
+    title: "Leadership and operations",
+    items: [
+      "CILT (UK) Procurement & Logistics",
+      "YALI Regional Leadership Center Southern Africa, Public Management & Governance",
+      "Aspire Leaders Program",
+      "MEAL Essentials",
+    ],
   },
 ] as const;
 
