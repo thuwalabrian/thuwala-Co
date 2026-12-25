@@ -771,6 +771,15 @@ textarea {
     inset: 0.7rem 0 0 0.7rem;
   }
 
+  .work-visual.is-phone {
+    aspect-ratio: 3 / 4;
+  }
+
+  .phone-stage {
+    height: 90%;
+    border-radius: 1.2rem;
+  }
+
   .hero {
     padding-top: 3.2rem;
     gap: 2.4rem;
