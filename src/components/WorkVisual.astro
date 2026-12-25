@@ -1,0 +1,52 @@
+---
+import { Image } from "astro:assets";
+import FlowTowerVisual from "./visuals/FlowTowerVisual.astro";
+import SalesVisual from "./visuals/SalesVisual.astro";
+import { workVisuals } from "../lib/work-visuals";
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const visual = workVisuals[id];
+---
+
+{
+  visual && visual.kind === "svg" && (
+    <figure class="work-visual is-svg" role="img" aria-label={visual.alt}>
+      {id === "flowtower" && <FlowTowerVisual />}
+      {id === "sales" && <SalesVisual />}
+    </figure>
+  )
+}
+
+{
+  visual && visual.kind === "phone" && visual.src && (
+    <figure class="work-visual is-phone">
+      <div class="phone-stage">
+        <Image
+          src={visual.src}
+          alt={visual.alt}
+          widths={[360, 540, 720, 1080]}
+          sizes="(max-width: 900px) 42vw, 11.5rem"
+          loading="lazy"
+        />
+      </div>
+    </figure>
+  )
+}
+
+{
+  visual && (visual.kind === "screenshot" || visual.kind === "chart") && visual.src && (
+    <figure class:list={["work-visual", `is-${visual.kind}`]}>
+      <Image
+        src={visual.src}
+        alt={visual.alt}
+        widths={[640, 960, 1280, 1600]}
+        sizes="(max-width: 900px) 100vw, 36rem"
+        loading="lazy"
+      />
+    </figure>
+  )
+}

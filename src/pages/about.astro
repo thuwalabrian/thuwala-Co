@@ -1,6 +1,8 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CtaBand from "../components/CtaBand.astro";
+import founderPhoto from "../assets/founder/brian-thuwala.jpg";
 import { audiences, credentials, principles, site } from "../data/site";
 ---
 
@@ -19,15 +21,28 @@ import { audiences, credentials, principles, site } from "../data/site";
 
   <section class="section" style="padding-top: 1rem;">
     <div class="wrap founder reveal">
-      <p class="kicker">Founder</p>
-      <h2>{site.founder}</h2>
-      <p class="lede">
-        Based in Lilongwe, Malawi. The practice combines data analytics with data security and governance: extracting actionable insight, and protecting the data behind it through privacy, compliance, risk management, and secure pipelines.
-      </p>
-      <p class="profile-links">
-        <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-      </p>
+      <figure class="founder-portrait">
+        <Image
+          src={founderPhoto}
+          alt="Brian Thuwala, founder of Thuwala Co."
+          width={640}
+          height={800}
+          widths={[320, 480, 640, 800]}
+          sizes="(max-width: 900px) min(22rem, 86vw), 22rem"
+          loading="eager"
+        />
+      </figure>
+      <div class="founder-copy">
+        <p class="kicker">Founder</p>
+        <h2>{site.founder}</h2>
+        <p class="lede">
+          Based in Lilongwe, Malawi. The practice combines data analytics with data security and governance: extracting actionable insight, and protecting the data behind it through privacy, compliance, risk management, and secure pipelines.
+        </p>
+        <p class="profile-links">
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+      </div>
     </div>
   </section>
 

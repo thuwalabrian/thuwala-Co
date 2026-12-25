@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CtaBand from "../components/CtaBand.astro";
+import WorkVisual from "../components/WorkVisual.astro";
 import { workSections } from "../data/site";
 import { withBase } from "../lib/paths";
 ---
@@ -36,6 +37,7 @@ import { withBase } from "../lib/paths";
           <div class="work-grid">
             {section.items.map((item) => (
               <article class="work-card reveal" id={item.id}>
+                <WorkVisual id={item.id} />
                 <div>
                   <span>
                     {item.category} · {item.tools}

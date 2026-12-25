@@ -245,9 +245,9 @@ export const workSections: WorkSection[] = [
         id: "subsidy",
         category: "Enterprise data engineering",
         tools: "Offline pipelines, Excel reconciliation",
-        title: "National-Scale Agricultural Subsidy Data & Reconciliation Suite",
-        body: "Offline-first data pipelines, serialised register verification, and formula-driven Excel redemption and duplicate-detection workbooks. The suite handles 1.2M+ beneficiary records across 5,500+ farmer organisations, with automated duplicate serial and National ID checks, over-redemption tracking, and audit-ready summaries.",
-        finding: "Kept anonymised. No internal files or private repositories are linked.",
+        title: "FISP Management System — Agricultural Subsidy Data & Reconciliation Suite",
+        body: "The FISP Management System handles offline-first data pipelines, serialised register verification, and formula-driven Excel redemption and duplicate-detection workbooks. The suite covers 1.2M+ beneficiary records across 5,500+ farmer organisations, with automated duplicate serial and National ID checks, over-redemption tracking, and audit-ready summaries.",
+        finding: "No internal files or private repositories are linked.",
         links: [],
       },
       {
