@@ -1,7 +1,27 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CtaBand from "../components/CtaBand.astro";
-import { paths, services } from "../data/site";
+import PathCards from "../components/PathCards.astro";
+import { serviceClusters, services } from "../data/site";
+import { serviceImages } from "../lib/service-images";
+
+const numberedServices = services.map((item, index) => ({
+  ...item,
+  number: String(index + 1).padStart(2, "0"),
+}));
+
+const clusters = serviceClusters.map((cluster) => ({
+  ...cluster,
+  image: serviceImages[cluster.image],
+  items: cluster.titles.map((title) => {
+    const match = numberedServices.find((item) => item.title === title);
+    if (!match) {
+      throw new Error(`Missing service copy for cluster item: ${title}`);
+    }
+    return match;
+  }),
+}));
 ---
 
 <BaseLayout
@@ -22,17 +42,7 @@ import { paths, services } from "../data/site";
       <div class="section-head reveal">
         <h2>Ways to start</h2>
       </div>
-      <div class="path-grid reveal">
-        {
-          paths.map((item) => (
-            <article>
-              <span class="num">{item.number}</span>
-              <h3>{item.title}</h3>
-              <p class="muted">{item.body}</p>
-            </article>
-          ))
-        }
-      </div>
+      <PathCards />
     </div>
   </section>
 
@@ -42,13 +52,34 @@ import { paths, services } from "../data/site";
         <h2>Full list</h2>
         <p>Ask if you need a mix.</p>
       </div>
-      <div class="service-list reveal">
+      <div class="service-clusters">
         {
-          services.map((item, index) => (
-            <article class="service-row">
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <h3>{item.title}</h3>
-              <p class="muted">{item.body}</p>
+          clusters.map((cluster, clusterIndex) => (
+            <article
+              class:list={["service-cluster", "reveal", { "is-reversed": clusterIndex % 2 === 1 }]}
+              id={cluster.id}
+            >
+              <figure class="media-frame">
+                <Image
+                  src={cluster.image.src}
+                  alt={cluster.image.alt}
+                  width={1152}
+                  height={864}
+                  widths={[640, 960, 1152]}
+                  sizes="(max-width: 900px) 100vw, 32rem"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="service-cluster-copy">
+                <p class="kicker">{cluster.title}</p>
+                {cluster.items.map((item, itemIndex) => (
+                  <div class="service-item reveal" style={`--reveal-delay: ${itemIndex * 80}ms`}>
+                    <span>{item.number}</span>
+                    <h3>{item.title}</h3>
+                    <p class="muted">{item.body}</p>
+                  </div>
+                ))}
+              </div>
             </article>
           ))
         }

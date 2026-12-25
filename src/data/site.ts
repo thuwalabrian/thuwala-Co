@@ -125,6 +125,45 @@ export const services = [
   },
 ] as const;
 
+export const serviceClusters = [
+  {
+    id: "ops-project",
+    title: "Ops & Project Support",
+    image: "ops",
+    titles: ["Administrative and executive support", "Project and operations support"],
+  },
+  {
+    id: "data-reporting",
+    title: "Data & Donor Reporting",
+    image: "data",
+    titles: ["Data management and analytics", "Donor and board reporting"],
+  },
+  {
+    id: "comms-branding",
+    title: "Comms & Branding",
+    image: "brand",
+    titles: ["Communications and documentation", "Branding and marketing"],
+  },
+  {
+    id: "web-systems",
+    title: "Web & Systems",
+    image: "web",
+    titles: ["Website and digital setup", "Systems and process optimisation"],
+  },
+  {
+    id: "training-strategy",
+    title: "Training & Strategy",
+    image: "training",
+    titles: ["Training", "Consulting and strategy"],
+  },
+  {
+    id: "startup-career",
+    title: "Startup & Career Support",
+    image: "startup",
+    titles: ["Business and startup support", "Individual career support"],
+  },
+] as const;
+
 export type WorkLink = {
   label: string;
   href: string;

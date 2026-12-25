@@ -35,8 +35,8 @@ import { withBase } from "../lib/paths";
             <p>{section.items.length} projects</p>
           </div>
           <div class="work-grid">
-            {section.items.map((item) => (
-              <article class="work-card reveal" id={item.id}>
+            {section.items.map((item, index) => (
+              <article class="work-card reveal" id={item.id} style={`--reveal-delay: ${index * 80}ms`}>
                 <WorkVisual id={item.id} />
                 <div>
                   <span>

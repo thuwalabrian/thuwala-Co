@@ -1,0 +1,35 @@
+---
+import { Image } from "astro:assets";
+import { paths } from "../data/site";
+import { pathImages } from "../lib/service-images";
+---
+
+<div class="path-grid">
+  {
+    paths.map((item, index) => {
+      const image = pathImages[item.number];
+      return (
+        <article class="path-card reveal" style={`--reveal-delay: ${index * 90}ms`}>
+          {image && (
+            <figure class="media-frame">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                width={1152}
+                height={864}
+                widths={[480, 768, 1152]}
+                sizes="(max-width: 900px) 100vw, 22rem"
+                loading="lazy"
+              />
+            </figure>
+          )}
+          <div class="path-card-copy">
+            <span class="num">{item.number}</span>
+            <h3>{item.title}</h3>
+            <p class="muted">{item.body}</p>
+          </div>
+        </article>
+      );
+    })
+  }
+</div>

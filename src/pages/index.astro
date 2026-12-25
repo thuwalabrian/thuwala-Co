@@ -1,8 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CtaBand from "../components/CtaBand.astro";
+import PathCards from "../components/PathCards.astro";
 import WorkVisual from "../components/WorkVisual.astro";
-import { audiences, paths, principles, site, work } from "../data/site";
+import { audiences, principles, site, work } from "../data/site";
 import { withBase } from "../lib/paths";
 ---
 
@@ -54,17 +55,7 @@ import { withBase } from "../lib/paths";
         <h2>Three ways to start</h2>
         <p>Pick a path. We keep the scope simple.</p>
       </div>
-      <div class="path-grid reveal">
-        {
-          paths.map((item) => (
-            <article>
-              <span class="num">{item.number}</span>
-              <h3>{item.title}</h3>
-              <p class="muted">{item.body}</p>
-            </article>
-          ))
-        }
-      </div>
+      <PathCards />
       <p style="margin-top: 1.4rem;">
         <a href={withBase("/services/")}>Full service list →</a>
       </p>
@@ -96,10 +87,10 @@ import { withBase } from "../lib/paths";
         <h2>Selected work</h2>
         <a href={withBase("/work/")}>All work →</a>
       </div>
-      <div class="work-grid reveal">
+      <div class="work-grid">
         {
-          work.filter((item) => item.id === "findex" || item.id === "fcce").map((item) => (
-            <a class="work-card" href={withBase(`/work/#${item.id}`)}>
+          work.filter((item) => item.id === "findex" || item.id === "fcce").map((item, index) => (
+            <a class="work-card reveal" href={withBase(`/work/#${item.id}`)} style={`--reveal-delay: ${index * 90}ms`}>
               <WorkVisual id={item.id} />
               <div>
                 <span>{item.category}</span>
