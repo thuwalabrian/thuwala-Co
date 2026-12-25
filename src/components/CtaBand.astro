@@ -1,0 +1,16 @@
+---
+import { site } from "../data/site";
+import { withBase } from "../lib/paths";
+---
+
+<section class="section">
+  <div class="wrap cta-band reveal">
+    <h2>Tell us what is stuck.</h2>
+    <div>
+      <p class="muted">WhatsApp or email. We reply within {site.replyWindow}.</p>
+      <p style="margin: 1.2rem 0 0;">
+        <a class="btn" href={withBase("/contact/")}>Talk to us</a>
+      </p>
+    </div>
+  </div>
+</section>

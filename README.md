@@ -1,25 +1,50 @@
-# Thuwala Co. website
+# Thuwala Co.
 
-Static site. No database, no Flask, no paid services.
+Company website for Thuwala Co., a Lilongwe practice for administration, data, brand and operations.
 
-**Live files:** everything in [`site/`](site/).
+## Stack
+
+- [Astro](https://astro.build/) for a static, fast multi-page site
+- TypeScript
+- Tailwind CSS v4
+- Self-hosted Newsreader and Schibsted Grotesk
 
 ## Run locally
 
-```powershell
-cd site
-python -m http.server 4173
+```bash
+npm install
+npm run dev
 ```
 
-Open `http://localhost:4173`.
+Open the URL Astro prints, usually `http://localhost:4321`.
 
-## Deploy for free
+## Production build
 
-Point the host at the `site` folder:
+```bash
+npm run build
+npm run preview
+```
 
-- [Cloudflare Pages](https://pages.cloudflare.com/) — connect the GitHub repo, output directory `site`
-- [Netlify](https://www.netlify.com/) — same, publish directory `site`
-- [GitHub Pages](https://pages.github.com/) — set the source to `/site` on `main`, or copy `site` into `/docs`
-- Vercel — `vercel.json` already rewrites to `/site`
+GitHub Pages builds with `GITHUB_PAGES=true` so asset paths resolve under `/thuwala-Co/`.
 
-Contact form opens WhatsApp (`265887873006`) with the brief filled in. Email remains `info@thuwalaco.com`.
+## Deploy
+
+The live site is GitHub Pages: [https://thuwalabrian.github.io/thuwala-Co/](https://thuwalabrian.github.io/thuwala-Co/).
+
+On push to `main`, `.github/workflows/deploy-pages.yml` builds the Astro site and publishes `dist/`.
+
+Netlify and Vercel configs are included if you prefer those hosts. They build with the default `/` base path.
+
+## Contact details used on the site
+
+- Email: `thuwalabrian@gmail.com`
+- Phone: `+265 887 580 622`
+- WhatsApp: `+265 887 873 006`
+- Location: Lilongwe, Malawi
+- Hours: Monday–Friday, 08:00–17:00
+
+The contact form opens WhatsApp with the brief filled in.
+
+## Content notes
+
+Placeholder case studies, named testimonials and sample metrics from the earlier Flask demo data were not carried forward. Add real client stories on the Work page when they are ready to publish.

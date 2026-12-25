@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site, whatsappUrl } from "../data/site";
+---
+
+<BaseLayout
+  title="Contact"
+  description="Talk to Thuwala Co. in Lilongwe by WhatsApp, phone or email."
+  current="/contact/"
+>
+  <section class="wrap page-hero">
+    <p class="kicker">Contact</p>
+    <h1>Tell us what you need.</h1>
+    <p class="lede">
+      We reply within {site.replyWindow}. The form opens WhatsApp with your message ready.
+    </p>
+  </section>
+
+  <section class="section" style="padding-top: 1rem;">
+    <div class="wrap contact-grid">
+      <aside class="contact-aside reveal">
+        <h2>Direct</h2>
+        <p style="margin-top: 1.2rem;">
+          <a href={`mailto:${site.email}`}>{site.email}</a><br />
+          <a href={site.phoneHref}>{site.phoneDisplay}</a><br />
+          <a href={whatsappUrl()} rel="noopener noreferrer">WhatsApp {site.whatsappDisplay}</a>
+        </p>
+        <p class="muted" style="margin-top: 1.2rem;">
+          <a href={site.mapsUrl} rel="noopener noreferrer">{site.location}</a><br />
+          {site.hours}
+        </p>
+      </aside>
+
+      <form class="form reveal" id="project-form" method="post" action="#project-form" data-whatsapp={site.whatsappNumber}>
+        <div class="form-row">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" required autocomplete="name" />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required autocomplete="email" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="org">Organisation</label>
+            <input id="org" name="org" autocomplete="organization" />
+          </div>
+          <div>
+            <label for="need">Need</label>
+            <select id="need" name="need">
+              <option>Ops support</option>
+              <option>Data and reports</option>
+              <option>Brand and documents</option>
+              <option>Training</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="message">Brief</label>
+          <textarea
+            id="message"
+            name="message"
+            required
+            placeholder="What is stuck, and what would better look like?"></textarea>
+        </div>
+        <button class="btn" type="submit">Continue on WhatsApp</button>
+        <p class="form-status" role="status" aria-live="polite" hidden></p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>

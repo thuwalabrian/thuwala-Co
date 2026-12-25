@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout title="Cookies" description="Cookie policy for the Thuwala Co. website.">
+  <article class="wrap page-hero legal">
+    <p class="kicker">Legal</p>
+    <h1>Cookie policy</h1>
+    <h2>What we use</h2>
+    <p>
+      This site is a static website. We do not set advertising cookies. Fonts are served from this site. Your browser may store ordinary settings.
+    </p>
+    <h2>Control</h2>
+    <p>You can block cookies in your browser. The site will still work.</p>
+    <h2>Contact</h2>
+    <p>
+      <a href={`mailto:${site.email}`}>{site.email}</a>. Last updated December 2026.
+    </p>
+  </article>
+</BaseLayout>

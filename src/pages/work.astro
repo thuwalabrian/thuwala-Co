@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { work } from "../data/site";
+import { withBase } from "../lib/paths";
+---
+
+<BaseLayout
+  title="Work"
+  description="The kinds of engagements Thuwala Co. takes on across data, brand, operations, systems and training."
+  current="/work/"
+>
+  <section class="wrap page-hero">
+    <p class="kicker">Work</p>
+    <h1>The briefs we take on.</h1>
+    <p class="lede">
+      A selection of the briefs this practice is built to take on, across data, brand, operations, systems and training.
+    </p>
+  </section>
+
+  <section class="section" style="padding-top: 1rem;">
+    <div class="wrap work-grid">
+      {
+        work.map((item) => (
+          <article class="work-card reveal" id={item.id}>
+            <img src={withBase(item.image)} alt={item.alt} />
+            <div>
+              <span>
+                {item.category} · {item.tools}
+              </span>
+              <h3>{item.title}</h3>
+              <p class="muted">{item.body}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

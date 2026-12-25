@@ -1,0 +1,79 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { audiences, principles, site } from "../data/site";
+---
+
+<BaseLayout
+  title="About"
+  description="Thuwala Co. is a Lilongwe practice for administration, data, operations and brand, founded in 2021."
+  current="/about/"
+>
+  <section class="wrap page-hero">
+    <p class="kicker">About</p>
+    <h1>A small practice for clear work.</h1>
+    <p class="lede">
+      Founded in {site.founded} in Lilongwe. We help organisations spend less time on files, reports and brand scraps — and more time on the work that matters.
+    </p>
+  </section>
+
+  <section class="section" style="padding-top: 1rem;">
+    <div class="wrap">
+      <div class="principle-grid reveal">
+        <article>
+          <span class="num">Founded</span>
+          <h3>{site.founded}</h3>
+          <p class="muted">A Malawi practice, based in Lilongwe.</p>
+        </article>
+        <article>
+          <span class="num">Focus</span>
+          <h3>Order</h3>
+          <p class="muted">Administration, data, operations and brand, held to one standard.</p>
+        </article>
+        <article>
+          <span class="num">Promise</span>
+          <h3>Clarity</h3>
+          <p class="muted">{site.tagline}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>How we work</h2>
+      </div>
+      <div class="principle-grid reveal">
+        {
+          principles.map((item) => (
+            <article>
+              <h3>{item.title}</h3>
+              <p class="muted">{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Who we sit beside</h2>
+      </div>
+      <div class="audience-grid reveal">
+        {
+          audiences.map((item) => (
+            <article>
+              <h3>{item.title}</h3>
+              <p class="muted">{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

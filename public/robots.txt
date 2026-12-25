@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thuwalabrian.github.io/thuwala-Co/sitemap-index.xml
