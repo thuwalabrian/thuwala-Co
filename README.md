@@ -47,6 +47,6 @@ The contact form opens WhatsApp with the brief filled in.
 
 ## Content notes
 
-The Work page carries eight verified projects, grouped into Web & Mobile, Platforms & Systems, and Data & Research. Private repositories, APK downloads, internal files, and employer names are not published.
+The Work page carries eight verified projects, grouped into Web & Mobile, Platforms & Systems, and Data & Research. Private repositories, APK downloads, and internal files are not published. Project cards use real screenshots where they can be shown publicly, including the FISP Management System registration summary, and restrained editorial visuals for FlowTower and Sales Method Optimisation.
 
-Founder details on the About page are limited to public professional information. Private personal details and current-employer information are intentionally omitted.
+Founder details on the About page are limited to public professional information, including Brian Thuwala's portrait. Private personal details and current-employer information are intentionally omitted.
