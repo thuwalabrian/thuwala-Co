@@ -9,6 +9,7 @@ interface Props {
 const { current = "" } = Astro.props;
 ---
 
+<div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href={withBase("/")}>
